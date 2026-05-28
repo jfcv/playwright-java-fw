@@ -17,26 +17,23 @@ void main() {
                 .setSources(true));
 
         Page page = context.newPage();
-        BoostrapFormPage formPage = new BoostrapFormPage(page);
-        Page targetTab = context.waitForPage(() -> {
-            page.evaluate("window.open('https://example.com', '_blank');");
-        });
 
-        String targetUrl = targetTab.url();
+        // intercept and block images before loading the page
+        page.route("**/*.{png,jpg,jpeg,svg}", Route::abort);
+
+        BoostrapFormPage formPage = new BoostrapFormPage(page);
 
         formPage.navigateToPage("https://getbootstrap.com/docs/5.3/forms/overview/");
         formPage.fillForm("automation@test.com");
 
         assertThat(formPage.getEmailInput()).isVisible();
         assertThat(formPage.getCheckbox()).isChecked();
-        assertThat(targetTab).hasTitle("Example Domain");
 
         context.tracing().stop(new Tracing.StopOptions()
                 .setPath(Paths.get("trace.zip")));
 
-        IO.println("pop-up window URL: " + targetUrl);
+        IO.println("images intercepted!");
 
-        targetTab.close();
         context.close();
         browser.close();
 
