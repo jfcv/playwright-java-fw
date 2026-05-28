@@ -15,13 +15,14 @@ public class Main {
 
             page.navigate("https://getbootstrap.com/docs/5.3/forms/overview/");
 
-            Locator emailField = page.getByLabel("Email address");
+            page.getByLabel("Email address").fill("automation@test.com");
 
-            Locator submitButton = page.getByRole(AriaRole.BUTTON,
-                    new Page.GetByRoleOptions().setName("Submit")).first();
+            page.locator("#exampleCheck1").check();
 
-            System.out.println("Email field visible? " + emailField.isVisible());
-            System.out.println("Submit button visible? " + submitButton.isVisible());
+            page.getByRole(AriaRole.BUTTON,
+                    new Page.GetByRoleOptions().setName("Submit")).first().click();
+
+            System.out.println("Actions executed smoothly!");
 
             context.close();
             browser.close();
