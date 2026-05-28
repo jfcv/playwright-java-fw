@@ -1,4 +1,5 @@
 import com.microsoft.playwright.*;
+import pages.BoostrapFormPage;
 
 import java.io.IOException;
 import java.nio.file.Paths;
@@ -20,23 +21,18 @@ public class Main {
                      .setSources(true));
 
             Page page = context.newPage();
-            page.navigate("https://getbootstrap.com/docs/5.3/forms/overview/");
+            BoostrapFormPage formPage = new BoostrapFormPage(page);
 
-            // arrange
-            Locator checkbox = page.locator("#exampleCheck1");
+            formPage.navigateToPage("https://getbootstrap.com/docs/5.3/forms/overview/");
+            formPage.fillForm("automation@test.com");
 
-            // act
-            page.getByLabel("Email address").fill("automation@test.com");
-            checkbox.check();
-
-            // assert
-            assertThat(page).hasTitle("Forms · Bootstrap v5.3");
-            assertThat(checkbox).isChecked();
+            assertThat(formPage.getEmailInput()).isVisible();
+            assertThat(formPage.getCheckbox()).isChecked();
 
             context.tracing().stop(new Tracing.StopOptions()
                     .setPath(Paths.get("trace.zip")));
 
-            System.out.println("Trace file recorded!");
+            System.out.println("test ran! .. with the POM pattern");
 
             context.close();
             browser.close();
