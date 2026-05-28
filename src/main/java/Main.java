@@ -1,5 +1,6 @@
 import com.microsoft.playwright.*;
-import com.microsoft.playwright.options.AriaRole;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class Main {
     public static void main(String[] args) {
@@ -10,19 +11,22 @@ public class Main {
             );
 
             BrowserContext context = browser.newContext();
-
             Page page = context.newPage();
 
             page.navigate("https://getbootstrap.com/docs/5.3/forms/overview/");
 
+            // arrange
+            Locator checkbox = page.locator("#exampleCheck1");
+
+            // act
             page.getByLabel("Email address").fill("automation@test.com");
+            checkbox.check();
 
-            page.locator("#exampleCheck1").check();
+            // assert
+            assertThat(page).hasTitle("Forms · Bootstrap v5.3");
+            assertThat(checkbox).isChecked();
 
-            page.getByRole(AriaRole.BUTTON,
-                    new Page.GetByRoleOptions().setName("Submit")).first().click();
-
-            System.out.println("Actions executed smoothly!");
+            System.out.println("Assertions passed!");
 
             context.close();
             browser.close();
