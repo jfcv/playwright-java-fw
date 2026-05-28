@@ -1,4 +1,5 @@
 import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.AriaRole;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,12 +13,17 @@ public class Main {
 
             Page page = context.newPage();
 
-            page.navigate("https://playwright.dev/java");
+            page.navigate("https://getbootstrap.com/docs/5.3/forms/overview/");
 
-            System.out.println("Success ! Title:" + page.title());
+            Locator emailField = page.getByLabel("Email address");
+
+            Locator submitButton = page.getByRole(AriaRole.BUTTON,
+                    new Page.GetByRoleOptions().setName("Submit")).first();
+
+            System.out.println("Email field visible? " + emailField.isVisible());
+            System.out.println("Submit button visible? " + submitButton.isVisible());
 
             context.close();
-
             browser.close();
         }
     }
