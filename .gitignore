@@ -40,3 +40,6 @@ build/
 
 ### artifacts ###
 trace.zip
+
+### session credentials ###
+auth_state.json

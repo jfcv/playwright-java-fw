@@ -29,10 +29,15 @@ void main() {
         assertThat(formPage.getEmailInput()).isVisible();
         assertThat(formPage.getCheckbox()).isChecked();
 
+        // saving the authentication state to a file
+        context.storageState(new BrowserContext.StorageStateOptions()
+                .setPath(Paths.get("auth_state.json")));
+        System.out.println("Session state captured and save to auth_state.json");
+
         context.tracing().stop(new Tracing.StopOptions()
                 .setPath(Paths.get("trace.zip")));
 
-        IO.println("images intercepted!");
+        IO.println("step 11: state persistence!");
 
         context.close();
         browser.close();
